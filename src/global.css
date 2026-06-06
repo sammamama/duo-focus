@@ -1,9 +1,171 @@
-:root {
-  --font-display:
-    Spline Sans, Inter, ui-sans-serif, system-ui, sans-serif, Apple Color Emoji, Segoe UI Emoji,
-    Segoe UI Symbol, Noto Color Emoji;
-  --font-mono:
-    ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, Liberation Mono, Courier New, monospace;
-  --font-rounded: 'SF Pro Rounded', 'Hiragino Maru Gothic ProN', Meiryo, 'MS PGothic', sans-serif;
-  --font-serif: Georgia, 'Times New Roman', serif;
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/preflight.css" layer(base);
+@import "tailwindcss/utilities.css";
+
+@theme {
+  /* ── Primary brand ─────────────────────────────── */
+  --color-brand: #6c4ef5;
+  --color-brand-deep: #5b3bf6;
+  --color-brand-blue: #4d88ff;
+  --color-brand-green: #21c16b;
+
+  /* ── Semantic ──────────────────────────────────── */
+  --color-success: #21c16b;
+  --color-warning: #ffcb00;
+  --color-streak: #ff8a00;
+  --color-error: #ff4d4f;
+  --color-info: #4d88ff;
+
+  /* ── Neutrals ──────────────────────────────────── */
+  --color-ink: #001328;
+  --color-ink-muted: #6b7280;
+  --color-line: #e5e7eb;
+  --color-surface: #f6f7fb;
+  --color-canvas: #ffffff;
+
+  /* ── Font families ─────────────────────────────── */
+  --font-poppins: "Poppins-Regular";
+  --font-poppins-medium: "Poppins-Medium";
+  --font-poppins-semibold: "Poppins-SemiBold";
+  --font-poppins-bold: "Poppins-Bold";
+}
+
+/* ── Platform base font ──────────────────────────── */
+@media android {
+  :root {
+    --font-mono: monospace;
+    --font-rounded: normal;
+    --font-serif: serif;
+    --font-sans: "Poppins-Regular";
+  }
+}
+
+@media ios {
+  :root {
+    --font-mono: ui-monospace;
+    --font-serif: ui-serif;
+    --font-sans: "Poppins-Regular";
+    --font-rounded: ui-rounded;
+  }
+}
+
+/* ── Typography utilities ────────────────────────── */
+@utility text-h1 {
+  font-family: "Poppins-Bold";
+  font-size: 32px;
+  line-height: 38px;
+}
+
+@utility text-h2 {
+  font-family: "Poppins-SemiBold";
+  font-size: 24px;
+  line-height: 31px;
+}
+
+@utility text-h3 {
+  font-family: "Poppins-SemiBold";
+  font-size: 20px;
+  line-height: 26px;
+}
+
+@utility text-h4 {
+  font-family: "Poppins-Medium";
+  font-size: 16px;
+  line-height: 22px;
+}
+
+@utility text-body-lg {
+  font-family: "Poppins-Regular";
+  font-size: 16px;
+  line-height: 26px;
+}
+
+@utility text-body-md {
+  font-family: "Poppins-Regular";
+  font-size: 14px;
+  line-height: 22px;
+}
+
+@utility text-body-sm {
+  font-family: "Poppins-Regular";
+  font-size: 13px;
+  line-height: 21px;
+}
+
+@utility text-caption {
+  font-family: "Poppins-Regular";
+  font-size: 11px;
+  line-height: 15px;
+}
+
+/* ── BEM component utilities ─────────────────────── */
+
+/* btn */
+@utility btn {
+  border-radius: 14px;
+  align-items: center;
+  justify-content: center;
+  padding-top: 14px;
+  padding-bottom: 14px;
+  padding-left: 24px;
+  padding-right: 24px;
+}
+
+@utility btn--primary {
+  background-color: #6c4ef5;
+}
+
+@utility btn--secondary {
+  background-color: #f6f7fb;
+  border-width: 1.5px;
+  border-color: #e5e7eb;
+}
+
+@utility btn--success {
+  background-color: #21c16b;
+}
+
+@utility btn__label {
+  font-family: "Poppins-SemiBold";
+  font-size: 16px;
+  line-height: 22px;
+}
+
+@utility btn__label--primary {
+  color: #ffffff;
+}
+
+@utility btn__label--secondary {
+  color: #001328;
+}
+
+/* card */
+@utility card {
+  background-color: #ffffff;
+  border-radius: 16px;
+  padding: 16px;
+  border-width: 1.5px;
+  border-color: #e5e7eb;
+}
+
+@utility card--elevated {
+  background-color: #ffffff;
+  border-radius: 16px;
+  padding: 16px;
+}
+
+/* badge */
+@utility badge {
+  border-radius: 999px;
+  padding-top: 4px;
+  padding-bottom: 4px;
+  padding-left: 10px;
+  padding-right: 10px;
+  align-self: flex-start;
+}
+
+@utility badge__label {
+  font-family: "Poppins-SemiBold";
+  font-size: 11px;
+  line-height: 15px;
 }

@@ -1,65 +1,39 @@
-/**
- * Below are the colors that are used in the app. The colors are defined in the light and dark mode.
- * There are many other ways to style your app. For example, [Nativewind](https://www.nativewind.dev/), [Tamagui](https://tamagui.dev/), [unistyles](https://reactnativeunistyles.vercel.app), etc.
- */
+export const colors = {
+  // Primary brand
+  brand: '#6C4EF5',
+  brandDeep: '#5B3BF6',
+  brandBlue: '#4D88FF',
+  brandGreen: '#21C16B',
 
-import '@/global.css';
+  // Semantic
+  success: '#21C16B',
+  warning: '#FFCB00',
+  streak: '#FF8A00',
+  error: '#FF4D4F',
+  info: '#4D88FF',
 
-import { Platform } from 'react-native';
-
-export const Colors = {
-  light: {
-    text: '#000000',
-    background: '#ffffff',
-    backgroundElement: '#F0F0F3',
-    backgroundSelected: '#E0E1E6',
-    textSecondary: '#60646C',
-  },
-  dark: {
-    text: '#ffffff',
-    background: '#000000',
-    backgroundElement: '#212225',
-    backgroundSelected: '#2E3135',
-    textSecondary: '#B0B4BA',
-  },
+  // Neutrals
+  ink: '#001328',
+  inkMuted: '#6B7280',
+  line: '#E5E7EB',
+  surface: '#F6F7FB',
+  canvas: '#FFFFFF',
 } as const;
 
-export type ThemeColor = keyof typeof Colors.light & keyof typeof Colors.dark;
-
-export const Fonts = Platform.select({
-  ios: {
-    /** iOS `UIFontDescriptorSystemDesignDefault` */
-    sans: 'system-ui',
-    /** iOS `UIFontDescriptorSystemDesignSerif` */
-    serif: 'ui-serif',
-    /** iOS `UIFontDescriptorSystemDesignRounded` */
-    rounded: 'ui-rounded',
-    /** iOS `UIFontDescriptorSystemDesignMonospaced` */
-    mono: 'ui-monospace',
-  },
-  default: {
-    sans: 'normal',
-    serif: 'serif',
-    rounded: 'normal',
-    mono: 'monospace',
-  },
-  web: {
-    sans: 'var(--font-display)',
-    serif: 'var(--font-serif)',
-    rounded: 'var(--font-rounded)',
-    mono: 'var(--font-mono)',
-  },
-});
-
-export const Spacing = {
-  half: 2,
-  one: 4,
-  two: 8,
-  three: 16,
-  four: 24,
-  five: 32,
-  six: 64,
+export const fonts = {
+  regular: 'Poppins-Regular',
+  medium: 'Poppins-Medium',
+  semiBold: 'Poppins-SemiBold',
+  bold: 'Poppins-Bold',
 } as const;
 
-export const BottomTabInset = Platform.select({ ios: 50, android: 80 }) ?? 0;
-export const MaxContentWidth = 800;
+export const typography = {
+  h1: { fontFamily: 'Poppins-Bold', fontSize: 32, lineHeight: 38 },
+  h2: { fontFamily: 'Poppins-SemiBold', fontSize: 24, lineHeight: 31 },
+  h3: { fontFamily: 'Poppins-SemiBold', fontSize: 20, lineHeight: 26 },
+  h4: { fontFamily: 'Poppins-Medium', fontSize: 16, lineHeight: 22 },
+  bodyLarge: { fontFamily: 'Poppins-Regular', fontSize: 16, lineHeight: 26 },
+  bodyMedium: { fontFamily: 'Poppins-Regular', fontSize: 14, lineHeight: 22 },
+  bodySmall: { fontFamily: 'Poppins-Regular', fontSize: 13, lineHeight: 21 },
+  caption: { fontFamily: 'Poppins-Regular', fontSize: 11, lineHeight: 15 },
+} as const;
